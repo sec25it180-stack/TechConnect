@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Comments({ questionId, user }) {
   console.log("Logged-in user:", user);
@@ -10,7 +11,7 @@ function Comments({ questionId, user }) {
   const loadComments = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/comments/${questionId}`
+        `${API_URL}/api/comments/${questionId}`
       );
       const data = await response.json();
 
@@ -36,8 +37,8 @@ function Comments({ questionId, user }) {
 
     try {
       const url = editId
-        ? `http://localhost:5000/api/comments/${editId}`
-        : "http://localhost:5000/api/comments";
+        ? `${API_URL}/api/comments/${editId}`
+        : `${API_URL}/api/comments`
 
       const response = await fetch(url, {
         method: editId ? "PUT" : "POST",
@@ -76,7 +77,7 @@ function Comments({ questionId, user }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/comments/${id}`,
+        `${API_URL}/api/comments/${id}`,
         { method: "DELETE" }
       );
 
