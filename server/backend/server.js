@@ -334,6 +334,45 @@ app.get("/api/comments/:questionId", async (req, res) => {
     });
   }
 });
+// Update a comment
+app.put("/api/comments/:id", async (req, res) => {
+  try {
+    const { content } = req.body;
+
+    if (!content?.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Comment cannot be empty",
+      });
+    }
+
+    const updatedComment = await prisma.comments.update({
+      where: {
+        id: BigInt(req.params.id),
+      },
+      data: {
+        content: content.trim(),
+      },
+    });
+
+    res.json({
+      success: true,
+      message: "Comment updated successfully!",
+      comment: {
+        id: updatedComment.id.toString(),
+        content: updatedComment.content,
+      },
+    });
+
+  } catch (error) {
+    console.error("Update comment error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to update comment",
+    });
+  }
+});
 
 // Delete a comment
 app.delete("/api/comments/:id", async (req, res) => {
