@@ -1,9 +1,6 @@
 
-/* =================================
-   TECHCONNECT - DASHBOARD UI/UX
-================================= */
+/* TECHCONNECT - PROFESSIONAL DASHBOARD */
 
-/* Global Reset */
 * {
   margin: 0;
   padding: 0;
@@ -11,28 +8,25 @@
 }
 
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #f5f4fb;
-  color: #282442;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: #f7f7fc;
+  color: #25213b;
 }
 
-/* Main Layout */
 .dashboard-layout {
   display: flex;
   min-height: 100vh;
-  background: #f5f4fb;
+  background: #f7f7fc;
 }
 
-/* =================================
-   SIDEBAR
-================================= */
+/* SIDEBAR */
 
 .dashboard-sidebar {
-  width: 255px;
-  min-width: 255px;
-  background: linear-gradient(180deg, #25164d, #38216c);
+  width: 260px;
+  min-width: 260px;
+  background: linear-gradient(180deg, #21143f, #35205e);
   color: white;
-  padding: 28px 18px;
+  padding: 30px 20px;
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -44,54 +38,54 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 48px;
+  margin-bottom: 55px;
   padding-left: 8px;
 }
 
 .logo-box {
-  width: 42px;
-  height: 42px;
+  width: 45px;
+  height: 45px;
   background: linear-gradient(135deg, #a78bfa, #7c3aed);
-  border-radius: 12px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
 }
 
 .dashboard-logo h2 {
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .menu-title {
   font-size: 11px;
   letter-spacing: 2px;
-  color: #b8a9d9;
-  margin: 0 0 15px 12px;
+  color: #a99bc9;
+  margin: 0 0 18px 12px;
 }
 
 .dashboard-nav {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .nav-item {
   border: none;
   background: transparent;
-  color: #d9d0ed;
-  padding: 14px 15px;
+  color: #d5cbea;
+  padding: 15px;
   border-radius: 12px;
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 14px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: 0.25s ease;
 }
 
 .nav-item span {
@@ -99,15 +93,15 @@ body {
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255,255,255,0.12);
   color: white;
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  background: linear-gradient(135deg, #9060ee, #7138cf);
   color: white;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 7px 20px rgba(0,0,0,0.2);
 }
 
 .sidebar-bottom {
@@ -121,9 +115,9 @@ body {
   width: 100%;
   margin-top: 20px;
   padding: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255,255,255,0.2);
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255,255,255,0.08);
   color: white;
   font-size: 14px;
   font-weight: 600;
@@ -132,13 +126,10 @@ body {
 }
 
 .logout-btn:hover {
-  background: #ef4444;
-  border-color: #ef4444;
+  background: #dc4545;
 }
 
-/* =================================
-   MAIN CONTENT
-================================= */
+/* MAIN CONTENT */
 
 .dashboard-content {
   flex: 1;
@@ -147,27 +138,27 @@ body {
   flex-direction: column;
 }
 
-/* Header */
+/* HEADER */
+
 .dashboard-header {
-  min-height: 88px;
+  min-height: 90px;
   background: white;
-  padding: 18px 35px;
+  padding: 20px 38px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  border-bottom: 1px solid #eceaf4;
-  box-shadow: 0 3px 12px rgba(39, 25, 76, 0.04);
+  border-bottom: 1px solid #eeebf5;
 }
 
 .dashboard-header h2 {
-  font-size: 23px;
-  color: #2d2052;
+  font-size: 24px;
+  color: #292044;
   margin-bottom: 5px;
 }
 
 .dashboard-header p {
-  color: #89859c;
+  color: #9993a9;
   font-size: 13px;
 }
 
@@ -178,16 +169,16 @@ body {
 }
 
 .user-avatar {
-  width: 43px;
-  height: 43px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #a78bfa, #6d28d9);
+  background: linear-gradient(135deg, #a78bfa, #7138cf);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .header-user strong,
@@ -206,11 +197,12 @@ body {
   margin-top: 4px;
 }
 
-/* Main Page */
+/* PAGE CONTENT */
+
 .dashboard-main {
-  padding: 30px 35px;
+  padding: 34px 38px;
   flex: 1;
-  animation: pageFade 0.45s ease;
+  animation: pageFade 0.4s ease;
 }
 
 @keyframes pageFade {
@@ -218,35 +210,32 @@ body {
     opacity: 0;
     transform: translateY(8px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* =================================
-   WELCOME BANNER
-================================= */
+/* WELCOME BANNER */
 
 .welcome-banner {
-  min-height: 235px;
-  background: linear-gradient(120deg, #49258a, #7c3aed, #a78bfa);
-  border-radius: 22px;
-  padding: 35px 40px;
+  min-height: 245px;
+  background: linear-gradient(115deg, #432079, #7541ce, #a78bfa);
+  border-radius: 23px;
+  padding: 38px 42px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: white;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 12px 30px rgba(109, 40, 217, 0.2);
+  box-shadow: 0 15px 35px rgba(109,40,217,0.18);
 }
 
 .welcome-tag {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.17);
-  padding: 7px 13px;
+  background: rgba(255,255,255,0.17);
+  padding: 8px 14px;
   border-radius: 20px;
   font-size: 10px;
   letter-spacing: 1.5px;
@@ -254,8 +243,8 @@ body {
 }
 
 .welcome-banner h1 {
-  font-size: 31px;
-  margin: 17px 0 10px;
+  font-size: 32px;
+  margin: 18px 0 10px;
 }
 
 .welcome-banner p {
@@ -264,12 +253,12 @@ body {
 }
 
 .welcome-banner button {
-  margin-top: 23px;
-  padding: 12px 21px;
+  margin-top: 25px;
+  padding: 13px 23px;
   background: white;
   color: #6d28d9;
   border: none;
-  border-radius: 9px;
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -282,17 +271,15 @@ body {
 }
 
 .welcome-emoji {
-  font-size: 105px;
+  font-size: 110px;
   opacity: 0.9;
-  margin-right: 30px;
+  margin-right: 35px;
 }
 
-/* =================================
-   DASHBOARD SECTIONS
-================================= */
+/* SECTIONS */
 
 .dashboard-section {
-  margin-top: 35px;
+  margin-top: 38px;
 }
 
 .section-heading {
@@ -300,13 +287,13 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .section-heading h2 {
-  font-size: 20px;
+  font-size: 21px;
   color: #30234f;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .section-heading p {
@@ -327,21 +314,19 @@ body {
   color: #4c1d95;
 }
 
-/* =================================
-   TECHNOLOGY CARDS
-================================= */
+/* TECHNOLOGY CARDS */
 
 .technology-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .technology-card {
   background: white;
-  padding: 22px 17px;
+  padding: 24px 18px;
   border: 1px solid #eeeaf7;
-  border-radius: 16px;
+  border-radius: 17px;
   transition: 0.3s ease;
   cursor: pointer;
   min-width: 0;
@@ -350,19 +335,19 @@ body {
 .technology-card:hover {
   transform: translateY(-6px);
   border-color: #c4b5fd;
-  box-shadow: 0 12px 25px rgba(76, 29, 149, 0.1);
+  box-shadow: 0 14px 28px rgba(76,29,149,0.10);
 }
 
 .tech-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
   background: #f0eaff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 25px;
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 .technology-card h3 {
@@ -374,34 +359,32 @@ body {
 .technology-card p {
   color: #928ca2;
   font-size: 11px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-/* =================================
-   DISCUSSION BANNER
-================================= */
+/* DISCUSSION BANNER */
 
 .discussion-banner {
   background: white;
   border: 1px solid #eeeaf7;
-  border-radius: 17px;
-  padding: 23px 25px;
+  border-radius: 18px;
+  padding: 25px;
   display: flex;
   align-items: center;
   gap: 18px;
-  box-shadow: 0 5px 18px rgba(39, 25, 76, 0.04);
+  box-shadow: 0 5px 18px rgba(39,25,76,0.04);
 }
 
 .discussion-banner > span {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   flex-shrink: 0;
-  border-radius: 14px;
+  border-radius: 15px;
   background: #f0eaff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 25px;
+  font-size: 26px;
 }
 
 .discussion-banner div {
@@ -420,7 +403,7 @@ body {
 }
 
 .discussion-banner button {
-  padding: 11px 20px;
+  padding: 12px 22px;
   background: #7c3aed;
   color: white;
   border: none;
@@ -435,9 +418,10 @@ body {
   transform: translateY(-2px);
 }
 
-/* Footer */
+/* FOOTER */
+
 .dashboard-footer {
-  padding: 18px;
+  padding: 19px;
   text-align: center;
   color: #9993aa;
   font-size: 12px;
@@ -445,9 +429,7 @@ body {
   background: white;
 }
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
+/* RESPONSIVE */
 
 @media (max-width: 1100px) {
   .technology-grid {
