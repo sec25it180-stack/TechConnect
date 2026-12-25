@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Profile({ user }) {
 const [name, setName] = useState(user?.name || "Student");
@@ -18,7 +19,7 @@ const [uploading, setUploading] = useState(false);
 useEffect(() => {
 if (!user?.id) return;
 
-fetch(`http://localhost:5000/api/profile/${user.id}`)
+fetch(`${API_URL}/api/profile/${user.id}`)
   .then((response) => response.json())
   .then((data) => {
     if (data.success) {
@@ -56,7 +57,7 @@ setUploading(true);
 
 try {
 const response = await fetch(
-"http://localhost:5000/api/profile/upload/${user.id}",
+`${API_URL}/api/profile/upload/${user.id}`,
 {
 method: "POST",
 body: formData,
@@ -81,7 +82,7 @@ setUploading(false);
 const handleSaveProfile = async () => {
 try {
 const response = await fetch(
-"http://localhost:5000/api/profile/${user.id}",
+`${API_URL}/api/profile/${user.id}`,
 {
 method: "PUT",
 headers: {
@@ -121,7 +122,7 @@ return;
 
 try {
 const response = await fetch(
-"http://localhost:5000/api/change-password/${user.id}",
+`${API_URL}/api/change-password/${user.id}`,
 {
 method: "PUT",
 headers: {
