@@ -4,6 +4,7 @@ import AdminDashboard from "./AdminDashboard";
 import Comments from "./Comments";
 import Dashboard from "./Dashboard";
 import "./App.css";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
   const [page, setPage] = useState("login");
@@ -21,7 +22,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://https://techconnect-backend-t6n6.onrender.com/api/signup",
+        `${API_URL}/api/signup`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -53,7 +54,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/login",
+        `${API_URL}/api/login`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
