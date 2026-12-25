@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import "./AskQuestion.css";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -17,6 +18,11 @@ function AskQuestion({ onAddQuestion, user }) {
       return;
     }
 
+    if (!user?.id) {
+      alert("Please login before posting a question.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -26,10 +32,10 @@ function AskQuestion({ onAddQuestion, user }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          title,
-          description,
+          title: title.trim(),
+          description: description.trim(),
           category,
-          userId: user?.id,
+          userId: user.id,
         }),
       });
 
@@ -61,69 +67,87 @@ function AskQuestion({ onAddQuestion, user }) {
   };
 
   return (
-    <div className="ask-question-page" style={{ padding: "30px" }}>
-      <h1>Ask a Question</h1>
+    <div className="ask-question-page">
 
-      <form onSubmit={handleSubmit}>
+      <div className="ask-question-heading">
+        <span className="ask-eyebrow">TECHCONNECT COMMUNITY</span>
+        <h1>Ask a Question</h1>
+        <p>
+          Have a coding doubt? Share it with the developer community
+          and get helpful answers.
+        </p>
+      </div>
 
-        <div style={{ marginBottom: "20px" }}>
-          <label>Question Title</label>
-          <br />
-          <input
-            type="text"
-            placeholder="Enter question title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-            style={{ width: "100%", padding: "12px" }}
-          />
+      <div className="ask-question-card">
+
+        <div className="ask-card-heading">
+          <div className="ask-icon">💡</div>
+          <div>
+            <h2>Create a New Question</h2>
+            <p>Provide details to help others understand your question.</p>
+          </div>
         </div>
 
-        <div style={{ marginBottom: "20px" }}>
-          <label>Question Description</label>
-          <br />
-          <textarea
-            placeholder="Describe your question..."
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            required
-            rows="5"
-            style={{ width: "100%", padding: "12px" }}
-          />
-        </div>
+        <form onSubmit={handleSubmit}>
 
-        <div style={{ marginBottom: "20px" }}>
-          <label>Select Category</label>
-          <br />
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            style={{ padding: "12px", width: "100%" }}
-          >
-            <option value="Java">Java</option>
-            <option value="Python">Python</option>
-            <option value="JavaScript">JavaScript</option>
-            <option value="React">React</option>
-            <option value="AI & ML">AI & ML</option>
-          </select>
-        </div>
+          <div className="ask-form-group">
+            <label>Question Title</label>
+            <input
+              type="text"
+              placeholder="Example: How to connect React with Node.js?"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              maxLength={150}
+              required
+            />
+            <small>Keep your title clear and specific.</small>
+          </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          style={{
-            padding: "12px 25px",
-            background: "#6935dc",
-            color: "white",
-            border: "none",
-            borderRadius: "8px",
-            cursor: loading ? "not-allowed" : "pointer",
-          }}
-        >
-          {loading ? "Posting..." : "Post Question"}
-        </button>
+          <div className="ask-form-group">
+            <label>Question Description</label>
+            <textarea
+              placeholder="Explain your problem in detail..."
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={7}
+              maxLength={5000}
+              required
+            />
+            <small>
+              Include relevant details so the community can help.
+            </small>
+          </div>
 
-      </form>
+          <div className="ask-form-group">
+            <label>Select Category</label>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              required
+            >
+              <option value="Java">Java</option>
+              <option value="Python">Python</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="React">React</option>
+              <option value="AI & ML">AI & ML</option>
+            </select>
+          </div>
+
+          <div className="ask-form-footer">
+            <p>🚀 Share your knowledge. Grow together.</p>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="ask-submit-btn"
+            >
+              {loading ? "Posting..." : "🚀 Post Question"}
+            </button>
+          </div>
+
+        </form>
+      </div>
+
     </div>
   );
 }
