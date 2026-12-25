@@ -1,5 +1,9 @@
-import React, { useState } from "react";function
- AskQuestion({ onAddQuestion, user }) {
+
+import React, { useState } from "react";
+
+const API_URL = import.meta.env.VITE_API_URL;
+
+function AskQuestion({ onAddQuestion, user }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("Java");
@@ -8,24 +12,26 @@ import React, { useState } from "react";function
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!API_URL) {
+      alert("Backend URL is not configured!");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/questions",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-  title,
-  description,
-  category,
-  userId: user?.id
-}),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/questions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title,
+          description,
+          category,
+          userId: user?.id,
+        }),
+      });
 
       const data = await response.json();
 
@@ -33,10 +39,12 @@ import React, { useState } from "react";function
         throw new Error(data.message || "Failed to post question");
       }
 
-      onAddQuestion({
-        ...data.question,
-        category,
-      });
+      if (onAddQuestion) {
+        onAddQuestion({
+          ...data.question,
+          category,
+        });
+      }
 
       alert("Question posted successfully!");
 
@@ -45,51 +53,76 @@ import React, { useState } from "react";function
       setCategory("Java");
 
     } catch (error) {
-      alert(error.message);
+      console.error("Question error:", error);
+      alert(error.message || "Cannot connect to backend!");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ padding: "30px" }}>
+    <div className="ask-question-page" style={{ padding: "30px" }}>
       <h1>Ask a Question</h1>
 
       <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Enter question title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          required
-        />
 
-        <br /><br />
+        <div style={{ marginBottom: "20px" }}>
+          <label>Question Title</label>
+          <br />
+          <input
+            type="text"
+            placeholder="Enter question title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+            style={{ width: "100%", padding: "12px" }}
+          />
+        </div>
 
-        <textarea
-          placeholder="Describe your question..."
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          required
-        />
+        <div style={{ marginBottom: "20px" }}>
+          <label>Question Description</label>
+          <br />
+          <textarea
+            placeholder="Describe your question..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            required
+            rows="5"
+            style={{ width: "100%", padding: "12px" }}
+          />
+        </div>
 
-        <br /><br />
+        <div style={{ marginBottom: "20px" }}>
+          <label>Select Category</label>
+          <br />
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            style={{ padding: "12px", width: "100%" }}
+          >
+            <option value="Java">Java</option>
+            <option value="Python">Python</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="React">React</option>
+            <option value="AI & ML">AI & ML</option>
+          </select>
+        </div>
 
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
+        <button
+          type="submit"
+          disabled={loading}
+          style={{
+            padding: "12px 25px",
+            background: "#6935dc",
+            color: "white",
+            border: "none",
+            borderRadius: "8px",
+            cursor: loading ? "not-allowed" : "pointer",
+          }}
         >
-          <option>Java</option>
-          <option>Python</option>
-          <option>JavaScript</option>
-          <option>React</option>
-          <option>AI & ML</option>
-        </select>
-
-        <br /><br />
-
-        <button type="submit" disabled={loading}>
           {loading ? "Posting..." : "Post Question"}
         </button>
+
       </form>
     </div>
   );
