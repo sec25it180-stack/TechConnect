@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Comments from "./Comments";
 import "./Discussions.css";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Discussions({ user }) {
   const [questions, setQuestions] = useState([]);
@@ -15,7 +16,7 @@ function Discussions({ user }) {
   const [voting, setVoting] = useState({});
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/questions")
+    fetch(`${API_URL}/api/questions`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load discussions");
@@ -30,7 +31,7 @@ function Discussions({ user }) {
           loadedQuestions.map(async (question) => {
             try {
               const response = await fetch(
-                `http://localhost:5000/api/questions/${question.id}/votes?userId=${user?.id || ""}`
+                `${API_URL}/api/questions/${question.id}/votes?userId=${user?.id || ""}`
               );
 
               if (!response.ok) {
@@ -80,7 +81,7 @@ function Discussions({ user }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/questions/${questionId}/vote`,
+        `${API_URL}/api/questions/${questionId}/vote`,
         {
           method: "POST",
           headers: {
